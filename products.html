@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Catalogue | Marca Ceramics</title>
+<meta name="description" content="The Marca Ceramics catalogue.">
+<meta name="theme-color" content="#6b0000">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="hd">
+  <a href="index.html" aria-label="Marca home"><svg class="logo lg-head" role="img" aria-label="Marca"></svg></a>
+  <nav id="nav" class="label">
+    <a class="on" href="products.html">Products</a><a href="index.html#studio">Studio</a><a href="index.html#journal">Journal</a><a href="index.html#contact">Contact</a>
+  </nav>
+  <button id="mb" class="label" aria-label="Menu">Menu</button>
+</header>
+<main>
+  <section class="pg-hero">
+    <h1 class="rv">The catalogue</h1>
+    <p class="t rv">Fifteen objects in production. Everything is shaped by hand in India, in small batches, in the order the enquiries arrive. Each piece is fired slowly and finished one at a time. Choose an object to start an inquiry.</p>
+    <div class="side rv"><span class="label gray">Updated December 2026</span><a class="link label" data-wa="Hello Marca, I would like to start an inquiry." href="#">&rarr; Start inquiry</a></div>
+  </section>
+
+  <div class="bar"><div class="f label" id="filters"></div><span class="label gray" id="cnt"></span></div>
+
+  <section class="pg-grid"><div class="grid" id="grid"></div></section>
+
+  <section class="idx">
+    <div class="hd rv"><span class="label">Index</span><span class="label gray">Objects in number order</span></div>
+    <div class="row x5 th label gray"><span>No.</span><span>Object</span><span class="cat">Phase</span><span class="mat">Materials</span><span>Year</span></div>
+    <div id="list"></div>
+  </section>
+
+  <div class="cta">
+    <h2 class="rv">Have something in mind?</h2>
+    <a class="link label rv" data-wa="Hello Marca, I would like to start an inquiry." href="#">&rarr; Start inquiry</a>
+  </div>
+</main>
+<footer class="label gray"><span>Marca Ceramics — India</span><span>Est. 2025</span></footer>
+
+<script src="products.js"></script>
+<script src="common.js"></script>
+<script>
+const grid=document.getElementById("grid"),list=document.getElementById("list"),cnt=document.getElementById("cnt"),fl=document.getElementById("filters");
+const phaseOf=i=>"Phase "+(Math.floor(i/5)+1),tabs=["All","Phase 1","Phase 2","Phase 3"];
+const msg=(p,i)=>`Hello Marca, I would like to enquire about ${p[0]} (no. ${pad(i+1)}).`;
+function show(f){
+  const items=P.map((p,i)=>({p,i})).filter(o=>f=="All"||phaseOf(o.i)==f);
+  grid.innerHTML=items.map(({p,i})=>`<a class="card rv" href="#" data-wa="${msg(p,i)}"><div class="img"><span style="background-image:url(images/product-${i+1}.jpg)"></span></div><p class="cap"><i class="dot"></i><span class="gray label">${pad(i+1)} / ${pad(P.length)}</span><b>${p[0]}</b><span class="gray">${p[1]}</span></p></a>`).join("");
+  list.innerHTML=items.map(({p,i})=>`<a class="row x5 rv" href="#" data-wa="${msg(p,i)}"><span class="label">${pad(i+1)}</span><h2>${p[0]}</h2><span class="label cat">${phaseOf(i)}</span><span class="label mat">${p[1]}</span><span class="label">${p[2]}</span></a>`).join("");
+  cnt.textContent=items.length+(items.length==1?" object":" objects");
+  bindWA();watch();
+}
+fl.innerHTML=tabs.map((t,i)=>`<button class="${i?"":"on"}"><i class="dot"></i>${t}</button>`).join("");
+fl.onclick=e=>{const b=e.target.closest("button");if(!b)return;fl.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");show(b.textContent)};
+show("All");watch();
+</script>
+</body>
+</html>
