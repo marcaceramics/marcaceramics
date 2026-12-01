@@ -14,4 +14,4 @@ document.getElementById("mb").onclick=()=>hd.classList.toggle("open");
 document.getElementById("nav").onclick=()=>hd.classList.remove("open");
 const setHH=()=>document.documentElement.style.setProperty("--hh",hd.offsetHeight+"px");
 setHH();addEventListener("resize",setHH);addEventListener("load",setHH);
-bindWA();
+try{bindWA()}catch(e){console.error("Check products.js:",e)}

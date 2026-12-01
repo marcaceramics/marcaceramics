@@ -1,7 +1,7 @@
 // ===== EDIT HERE =====
 // Your WhatsApp Business link. Use https://wa.me/ followed by the number with country code and no + or spaces,
 // e.g. https://wa.me/919812345678  (or paste your WhatsApp Business "short link")
-https://wa.me/919328846803";
+const WHATSAPP="https://wa.me/91XXXXXXXXXX";
 
 // Products, in number order: ["Name","Materials",Year]
 // Objects 1-5 are Phase 1, 6-10 are Phase 2, 11-15 are Phase 3.
