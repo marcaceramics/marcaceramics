@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#6b0000">
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="lock">
+<body class="lock home">
 
 <div id="loader">
   <div class="lr label"><span>Marca Ceramics</span><span>India · 2025</span></div>
@@ -97,10 +97,13 @@ function animateLogo(svg,o){
 
 // Home page: three selected objects (the full list lives on products.html) and the moving names
 try{
-document.getElementById("grid").innerHTML=P.slice(0,3).map((p,i)=>`<a class="card rv" href="products.html"><div class="img"><span style="background-image:url(images/product-${i+1}.jpg)"></span></div><p class="cap"><i class="dot"></i><span class="gray label">${pad(i+1)} / ${pad(P.length)}</span><b>${p[0]}</b><span class="gray">${p[1]}</span></p></a>`).join("");
+document.getElementById("grid").innerHTML=P.slice(0,3).map((p,i)=>`<a class="card rv" href="products.html"><div class="img"><span style="background-image:url(images/product-${i+1}.jpg)"></span></div><p class="cap"><i class="dot"></i><span class="gray label">${p[3]}</span><b>${p[0]}</b><span class="gray">${p[1]}</span></p></a>`).join("");
 document.getElementById("tr").innerHTML=P.map(p=>`<span>${p[0]}</span><i class="dot"></i>`).join("").repeat(2);
 watch();
 }catch(e){console.error("Check products.js:",e)}
+// Header logo stays hidden while the big hero logo is on screen
+new IntersectionObserver(([e])=>document.body.classList.toggle("past",!e.isIntersecting),{rootMargin:"-80px 0px 0px 0px"}).observe(document.getElementById("lg-hero"));
+
 // splash / loading screen: your animation plays once, then the page is revealed
 const loader=document.getElementById("loader"),cnt=document.getElementById("count"),hero=document.getElementById("lg-hero");
 const ready=Promise.all([document.fonts?document.fonts.ready:0,new Promise(r=>document.readyState=="complete"?r():addEventListener("load",r,{once:true}))]);
