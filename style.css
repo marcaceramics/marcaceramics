@@ -46,7 +46,7 @@ nav a:hover{color:var(--red)}
 .st .big{margin-bottom:44px;max-width:22em}
 /* marquee */
 .mq{border-block:1px solid var(--line);overflow:hidden;padding:34px 0;white-space:nowrap}
-.mq .tr{display:inline-flex;align-items:center;animation:mq 42s linear infinite}
+.mq .tr{display:inline-flex;align-items:center;animation:mq 30s linear infinite}
 .mq:hover .tr{animation-play-state:paused}
 .mq .tr span{font-size:clamp(30px,4.4vw,64px);font-weight:300;letter-spacing:-.01em}
 .mq .tr .dot{width:clamp(10px,1.1vw,16px);height:clamp(10px,1.1vw,16px);margin:0 clamp(28px,4vw,64px)}
@@ -112,12 +112,11 @@ nav a.on{color:var(--red)}
 .cta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;padding:clamp(48px,7vw,100px) var(--pad);border-top:1px solid var(--line)}
 .cta h2{font-size:clamp(28px,4vw,56px);line-height:1.1;letter-spacing:-.01em}
 @media(max-width:760px){.pg-hero{grid-template-columns:1fr}.pg-hero .side{align-items:flex-start;text-align:left}.row.x5{grid-template-columns:40px 1fr 70px}.row .mat{display:none}.row.th .lab-obj{display:block}}
-/* ---- v3: white page, hidden header logo on the home hero, one-line product row ---- */
+/* ---- v3: white page, hidden header logo on the home hero, ---- */
 body.home #hd>a{opacity:0;pointer-events:none;transition:opacity .5s ease}
 body.home.past #hd>a{opacity:1;pointer-events:auto}
-.pg-grid .grid{display:flex;gap:clamp(14px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--stone) transparent;padding:0 var(--pad) 22px;margin:0 calc(-1*var(--pad));overscroll-behavior-x:contain}
-.pg-grid .grid .card{flex:0 0 clamp(240px,26vw,380px);scroll-snap-align:start;margin-top:0}
-.arrows{display:flex;align-items:center;gap:14px}
-.arrows button{background:none;border:1px solid var(--line);border-radius:50%;width:36px;height:36px;font:inherit;font-size:16px;color:var(--black);cursor:pointer;transition:color .25s,border-color .25s}
-.arrows button:hover{color:var(--red);border-color:var(--red)}
-@media(max-width:760px){.pg-grid .grid .card{flex-basis:72vw}.arrows button{display:none}}
+/* ---- v4: equal-size grid on the catalogue, three equal photos in one line on the home page ---- */
+.pg-grid .grid .card{margin-top:0}
+#products .grid{grid-template-columns:repeat(3,1fr)}
+#products .grid .card{margin-top:0}
+@media(max-width:760px){#products .grid{gap:10px}#products .cap{font-size:12px;gap:6px}#products .cap span.gray:last-child{display:none}}

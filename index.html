@@ -65,7 +65,7 @@
     <div class="cols rv">
       <div><p>Objects for rooms that are lived in slowly.</p><p style="margin-top:24px"><a href="mailto:info@marcaceramics.com" style="border-bottom:1px solid">info@marcaceramics.com</a></p><p style="margin-top:28px"><a class="link label" data-wa="Hello Marca, I would like to start an inquiry." href="#">&rarr; Start inquiry</a></p></div>
       <div><span class="label">Site</span><p><a href="products.html">Products</a></p><p><a href="#studio">Studio</a></p><p><a href="#journal">Journal</a></p></div>
-      <div><span class="label">Studio</span><p class="gray">Your address here</p><p class="gray">City, India</p><p><a href="#contact">Instagram</a></p></div>
+      <div><span class="label">Studio</span><p class="gray">Your address here</p><p class="gray">City, India</p><p><a data-ig href="#">Instagram</a></p></div>
     </div>
   </section>
 </main>
@@ -98,7 +98,7 @@ function animateLogo(svg,o){
 // Home page: three selected objects (the full list lives on products.html) and the moving names
 try{
 document.getElementById("grid").innerHTML=P.slice(0,3).map((p,i)=>`<a class="card rv" href="products.html"><div class="img"><span style="background-image:url(images/product-${i+1}.jpg)"></span></div><p class="cap"><i class="dot"></i><span class="gray label">${p[3]}</span><b>${p[0]}</b><span class="gray">${p[1]}</span></p></a>`).join("");
-document.getElementById("tr").innerHTML=P.map(p=>`<span>${p[0]}</span><i class="dot"></i>`).join("").repeat(2);
+document.getElementById("tr").innerHTML=P.map(p=>`<span>${p[0]}</span><i class="dot"></i>`).join("").repeat(4);
 watch();
 }catch(e){console.error("Check products.js:",e)}
 // Header logo stays hidden while the big hero logo is on screen

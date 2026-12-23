@@ -19,11 +19,11 @@
 <main>
   <section class="pg-hero">
     <h1 class="rv">The catalogue</h1>
-    <p class="t rv">Fifteen objects in production. Everything is shaped by hand in India, in small batches, in the order the enquiries arrive. Each piece is fired slowly and finished one at a time. Choose an object to start an inquiry.</p>
+    <p class="t rv">Five objects in production. Everything is shaped by hand in India, in small batches, in the order the enquiries arrive. Each piece is fired slowly and finished one at a time. Choose an object to start an inquiry.</p>
     <div class="side rv"><span class="label gray">Updated December 2026</span><a class="link label" data-wa="Hello Marca, I would like to start an inquiry." href="#">&rarr; Start inquiry</a></div>
   </section>
 
-  <div class="bar"><div class="f label" id="filters"></div><div class="arrows"><span class="label gray" id="cnt"></span><button id="prev" aria-label="Previous">&larr;</button><button id="next" aria-label="Next">&rarr;</button></div></div>
+  <div class="bar"><div class="f label" id="filters"></div><span class="label gray" id="cnt"></span></div>
 
   <section class="pg-grid"><div class="grid" id="grid"></div></section>
 
@@ -35,7 +35,7 @@
 
   <div class="cta">
     <h2 class="rv">Have something in mind?</h2>
-    <a class="link label rv" data-wa="Hello Marca, I would like to start an inquiry." href="#">&rarr; Start inquiry</a>
+    <span class="rv" style="display:flex;gap:28px;flex-wrap:wrap"><a class="link label" data-wa="Hello Marca, I would like to start an inquiry." href="#">&rarr; Start inquiry</a><a class="link label" data-ig href="#">&rarr; Instagram</a></span>
   </div>
 </main>
 <footer class="label gray"><span>Marca Ceramics — India</span><span>Est. 2025</span></footer>
@@ -51,12 +51,10 @@ function show(f){
   grid.innerHTML=items.map(({p,i})=>`<a class="card rv" href="#" data-wa="${msg(p)}"><div class="img"><span style="background-image:url(images/product-${i+1}.jpg)"></span></div><p class="cap"><i class="dot"></i><span class="gray label">${p[3]}</span><b>${p[0]}</b><span class="gray">${p[1]}</span></p></a>`).join("");
   list.innerHTML=items.map(({p,i})=>`<a class="row x5 rv" href="#" data-wa="${msg(p)}"><span class="label">${pad(i+1)}</span><h2>${p[0]}</h2><span class="label cat">${p[4]}</span><span class="label mat">${p[1]}</span><span class="label">${p[2]}</span></a>`).join("");
   cnt.textContent=items.length+(items.length==1?" object":" objects");
-  grid.scrollLeft=0;bindWA();watch();
+  bindWA();watch();
 }
 fl.innerHTML=cols.map((t,i)=>`<button class="${i?"":"on"}"><i class="dot"></i>${t}</button>`).join("");
 fl.onclick=e=>{const b=e.target.closest("button");if(!b)return;fl.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");show(b.textContent)};
-document.getElementById("prev").onclick=()=>grid.scrollBy({left:-grid.clientWidth*.8,behavior:"smooth"});
-document.getElementById("next").onclick=()=>grid.scrollBy({left:grid.clientWidth*.8,behavior:"smooth"});
 show(cols[0]);
 </script>
 </body>

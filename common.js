@@ -9,9 +9,10 @@ const watch=()=>document.querySelectorAll(".rv:not(.in)").forEach(e=>io.observe(
 // WhatsApp: any link with data-wa="message" opens WhatsApp (link set in products.js)
 const waLink=t=>WHATSAPP+(t?(WHATSAPP.includes("?")?"&":"?")+"text="+encodeURIComponent(t):"");
 function bindWA(){document.querySelectorAll("[data-wa]").forEach(a=>{a.href=waLink(a.dataset.wa);a.target="_blank";a.rel="noopener"})}
+function bindIG(){document.querySelectorAll("[data-ig]").forEach(a=>{a.href=INSTAGRAM;a.target="_blank";a.rel="noopener"})}
 const hd=document.getElementById("hd");
 document.getElementById("mb").onclick=()=>hd.classList.toggle("open");
 document.getElementById("nav").onclick=()=>hd.classList.remove("open");
 const setHH=()=>document.documentElement.style.setProperty("--hh",hd.offsetHeight+"px");
 setHH();addEventListener("resize",setHH);addEventListener("load",setHH);
-try{bindWA()}catch(e){console.error("Check products.js:",e)}
+try{bindWA();bindIG()}catch(e){console.error("Check products.js:",e)}
